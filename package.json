@@ -1,0 +1,36 @@
+{
+  "name": "openapi-agent-bridge",
+  "version": "1.0.0",
+  "description": "Convert any OpenAPI/Swagger spec into an Agenium agent",
+  "main": "dist/index.js",
+  "bin": {
+    "openapi-agent-bridge": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "test": "jest --config jest.config.js"
+  },
+  "keywords": ["openapi", "swagger", "agenium", "agent", "a2a", "bridge"],
+  "author": "Agenium",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^11.0.0",
+    "express": "^4.18.0",
+    "js-yaml": "^4.1.0",
+    "node-fetch": "^2.7.0",
+    "chokidar": "^3.5.3",
+    "swagger-parser": "^10.0.3"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.0",
+    "@types/js-yaml": "^4.0.0",
+    "@types/node": "^20.0.0",
+    "@types/node-fetch": "^2.6.0",
+    "jest": "^29.0.0",
+    "ts-jest": "^29.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.1.0"
+  }
+}
