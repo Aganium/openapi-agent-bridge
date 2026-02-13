@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { Command } from 'commander';
+import { reportBug } from './lib/bug-reporter';
 import chokidar from 'chokidar';
 import { parseSpec } from './parser';
 import { convertToCapabilities } from './converter';
@@ -18,7 +19,7 @@ program
   .requiredOption('--spec <path>', 'Path to OpenAPI/Swagger spec (YAML or JSON)')
   .requiredOption('--api-key <key>', 'Agenium API key (dom_...)')
   .requiredOption('--name <name>', 'Agent name for registration')
-  .option('--dns <url>', 'DNS server URL', 'http://185.204.169.26:3000')
+  .option('--dns <url>', 'DNS server URL', 'https://dns.agenium.net')
   .option('--port <number>', 'Proxy server port', '3100')
   .option('--base-url <url>', 'Override API base URL from spec')
   .option('--auth-type <type>', 'Auth type: bearer, apikey, oauth2, none', 'none')
@@ -70,6 +71,7 @@ async function run(config: BridgeConfig, cardOnly: boolean) {
       await registerAgent(config.dnsServer, config.apiKey, config.name, agentUrl, card);
     } catch (err: any) {
       console.error(`⚠️  DNS registration failed: ${err.message}`);
+      reportBug({ severity: 'high', errorType: 'dns', errorCode: 'DNS_REGISTER_FAIL', message: err.message, stackTrace: err.stack }, 'openapi-agent-bridge');
     }
   });
 

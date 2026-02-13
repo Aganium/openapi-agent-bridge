@@ -45,7 +45,7 @@ export async function parseSpec(specPath: string): Promise<ParsedSpec> {
       }
 
       const responses: Record<string, any> = {};
-      for (const [code, resp] of Object.entries(op.responses || {} as Record<string, any>)) {
+      for (const [code, resp] of Object.entries((op.responses || {}) as Record<string, any>)) {
         if (resp.content) {
           const ct = Object.keys(resp.content)[0];
           responses[code] = { contentType: ct, schema: resp.content[ct]?.schema || {}, description: resp.description };
